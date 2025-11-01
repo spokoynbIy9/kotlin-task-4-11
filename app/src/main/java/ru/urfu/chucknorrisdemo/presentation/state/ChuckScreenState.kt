@@ -1,7 +1,10 @@
 package ru.urfu.chucknorrisdemo.presentation.state
 
-interface ChuckScreenState {
-    val categories: List<String>
-    val selectedCategory: String
-    val joke: String
+import ru.urfu.chucknorrisdemo.domain.model.Joke
+
+sealed class LoadingState {
+    object Idle : LoadingState()
+    object Loading : LoadingState()
+    data class Success(val joke: Joke?) : LoadingState()
+    data class Error(val message: String) : LoadingState()
 }
